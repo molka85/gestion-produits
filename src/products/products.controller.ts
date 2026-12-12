@@ -14,4 +14,9 @@ export class ProductsController {
   findOne(@Param('id') id: string) {
     return this.service.findOne(+id);
   }
+
+  @Post()
+create(@Body() body: { name: string; price: number }) {
+  return this.service.create(body);
+}
 }

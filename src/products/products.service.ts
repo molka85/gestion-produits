@@ -14,4 +14,14 @@ export class ProductsService {
     return p;
   }
 
+  create(data: { name: string; price: number }) {
+  const product = {
+    id: this.products.length + 1,
+    name: data.name,
+    price: data.price,
+  };
+  this.products.push(product);
+  return product;
+}
+
 }
