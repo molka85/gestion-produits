@@ -1,5 +1,6 @@
 import { Controller, Get, Post, Param, Body } from '@nestjs/common';
 import { CategoriesService } from './categories.service';
+import { CreateCategoryDto } from './create-category.dto';
 
 @Controller('categories')
 export class CategoriesController {
@@ -12,5 +13,8 @@ export class CategoriesController {
   findOne(@Param('id') id: string) { return this.service.findOne(+id); }
 
   @Post()
-  create(@Body() body: { name: string }) { return this.service.create(body); }
+  create(@Body() body: CreateCategoryDto) {
+    return this.service.create(body);
+  }
 }
+
